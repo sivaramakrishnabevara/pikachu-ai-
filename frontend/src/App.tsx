@@ -1,5 +1,6 @@
 import React from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppLayout } from './layouts/AppLayout';
 import { DashboardPage } from './pages/DashboardPage';
 import {
@@ -13,8 +14,9 @@ import {
 
 export const App: React.FC = () => {
   return (
-    <HashRouter>
-      <Routes>
+    <ErrorBoundary>
+      <HashRouter>
+        <Routes>
         <Route path="/" element={<AppLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="studio" element={<ContentStudioPage />} />
@@ -35,6 +37,7 @@ export const App: React.FC = () => {
         </Route>
       </Routes>
     </HashRouter>
+    </ErrorBoundary>
   );
 };
 

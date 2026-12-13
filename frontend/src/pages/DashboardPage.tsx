@@ -4,6 +4,7 @@ import {
   Play, Pause, OctagonAlert, Clock, Cpu, HardDrive, MemoryStick,
   Youtube, CheckCircle2, ShieldAlert, CalendarClock, Sparkles, Users, Eye, UploadCloud
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
 import { studioApi } from '../services/api';
 import { DashboardData } from '../types/studio';
@@ -20,13 +21,16 @@ export const DashboardPage: React.FC = () => {
         studioApi.getDashboard(),
         studioApi.getDailyAnalytics().catch(() => null),
       ]);
+      if (!res || typeof res !== 'object' || !res.counts) {
+        throw new Error('Backend Disconnected: Invalid dashboard response.');
+      }
       setData(res);
-      if (ana?.youtube?.daily) {
+      if (ana?.youtube?.daily && Array.isArray(ana.youtube.daily)) {
         setAnalyticsRows(ana.youtube.daily.slice(-7));
       }
       setError(null);
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'Backend unreachable on 127.0.0.1:8765');
+      setError(e instanceof Error ? e.message : 'Backend Disconnected');
     }
   };
 
@@ -94,8 +98,16 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {error && (
-        <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs">
-          Backend Connection Notice: {error}
+        <div className="p-4 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <strong className="text-amber-300">Backend Disconnected:</strong> {error}
+          </div>
+          <Link
+            to="/settings"
+            className="px-3 py-1.5 rounded-lg bg-yellow-400 text-slate-950 font-bold text-xs shrink-0"
+          >
+            Configure Backend Connection
+          </Link>
         </div>
       )}
 
@@ -107,10 +119,10 @@ export const DashboardPage: React.FC = () => {
             <CalendarClock className="w-4 h-4 text-yellow-400" />
           </div>
           <div className="text-2xl font-bold text-yellow-400 mt-1">
-            {data ? formatCountdown(data.next_publishing.seconds_remaining) : '--'}
+            {data?.next_publishing ? formatCountdown(data.next_publishing.seconds_remaining ?? 0) : '--'}
           </div>
           <div className="text-[11px] text-slate-400 mt-1">
-            Assistant: {data?.assistant_status ?? 'Standby'} • Scheduled: {data?.counts.scheduled_shorts ?? 0}
+            Assistant: {data?.assistant_status ?? (error ? 'Disconnected' : 'Standby')} • Scheduled: {data?.counts?.scheduled_shorts ?? 0}
           </div>
         </motion.div>
 

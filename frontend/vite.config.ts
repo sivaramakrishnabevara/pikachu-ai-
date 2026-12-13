@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: './',
+  base: process.env.ELECTRON_BUILD === 'true' ? './' : '/',
   server: {
     host: '127.0.0.1',
     port: 5173,
