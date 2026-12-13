@@ -1,0 +1,15 @@
+appId: com.pikachuai.studio
+productName: PIKACHU AI
+directories:
+  output: release
+files:
+  - dist/**/*
+  - ../frontend/dist/**/*
+win:
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true

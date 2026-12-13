@@ -1,0 +1,16 @@
+{
+  "name": "pikachu-ai-desktop",
+  "version": "1.0.0",
+  "description": "PIKACHU AI — Autonomous Social Media Content Studio (Windows Desktop)",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && electron .",
+    "pack": "tsc && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2"
+  }
+}
